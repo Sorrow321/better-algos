@@ -1,0 +1,4 @@
+case,baseline_ms,variant_ms,ratio,detail
+product piecewise,139.8371,28.6348,4.883,"{'orders': (2, 2), 'plain': 2985984, 'cost': 1251} scipy_ms=2.2813"
+product unstructured,129.8533,156.1059,0.832,"{'orders': (1, 1), 'plain': 2641286, 'cost': 2636756} scipy_ms=2.0194"
+product sparse,0.4415,1.1794,0.374,"{'orders': (0, 0), 'plain': 2171, 'cost': 2171} scipy_ms=0.0396"

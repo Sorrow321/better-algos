@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.obj
+*.o
+*.exe
+*.olean
+*.ilean
+/native
+/build/
+.venv/

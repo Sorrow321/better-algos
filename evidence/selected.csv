@@ -1,0 +1,9 @@
+problem,input,control,control_ms,variant,variant_ms,runs,source_report
+balloons,168 items in 12 runs before padding,optimized cubic DP,58.153,run contraction,0.384,3,experiments/final_pass/sequences/README.ru.md
+balloons,60 items without adjacent repeats,catalogue DP,4.599,forced contraction,30.339,3,experiments/final_pass/sequences/README.ru.md
+balloons,60 items without adjacent repeats,catalogue DP,4.403,automatic selection,2.889,3,experiments/final_pass/sequences/README.ru.md
+edit distance,synthetic log with 360 edits,wavefront,34.37,hybrid,3.83,3,experiments/round2/text/README.ru.md
+edit distance,periodic shift,wavefront,0.54,hybrid,0.55,3,experiments/round2/text/README.ru.md
+edit distance,periodic shift,wavefront,0.54,cuts only,16.54,3,experiments/round2/text/README.ru.md
+marked vertices,path of 4096 with separator 7,incremental BFS,5.07,compressed tree,2.65,3,experiments/round2/structures/README.ru.md
+marked vertices,binary tree of 4096 with all roles,incremental BFS,5.14,compressed tree,17.67,3,experiments/round2/structures/README.ru.md

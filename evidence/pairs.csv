@@ -1,0 +1,17 @@
+group,case,method,ms,candidates,levels,unique
+pairs,progression,candidate,5.6674,55964,316,335
+pairs,progression,replace,33.466,55964,316,335
+pairs,progression,lazy,41.5833,55964,316,335
+pairs,progression,original,32.7764,55964,316,335
+pairs,price_grid,candidate,5.384,55347,30,31
+pairs,price_grid,replace,27.1023,55347,30,31
+pairs,price_grid,lazy,12.051,55347,30,31
+pairs,price_grid,original,28.3181,55347,30,31
+pairs,scattered,candidate,40.2022,56640,49997,56637
+pairs,scattered,replace,23.5142,56640,49997,56637
+pairs,scattered,lazy,26.5603,56640,49997,56637
+pairs,scattered,original,24.836,56640,49997,56637
+pairs,long_runs,candidate,26.5799,57663,50000,57663
+pairs,long_runs,replace,23.8808,57663,50000,57663
+pairs,long_runs,lazy,8.333,57663,50000,57663
+pairs,long_runs,original,28.3163,57663,50000,57663

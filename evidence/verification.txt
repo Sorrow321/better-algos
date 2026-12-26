@@ -1,0 +1,55 @@
+Verification of this extraction on Windows x64
+Python 3.11.11, C++17 (MSVC), Lean 4.15.0
+The native section shows the test executable output only.
+
+python -B verify.py [exit 0]
+Kings: 320 coefficients, small deficits and two spot checks
+Trees: 8760 threshold, 38328 distance and 10967 ancestor queries
+Graphs: 180 interval graphs and 180 ordered walk lists
+Sequences: 1093 printer strings, 200 alignments, 200 balloon scores and 200 plans
+Matrices: 120 rectangles, 1,200 sparse products and 120 recursive products
+Queries: 7200 MEX answers with index and fallback, 120 pair lists and caps
+Updates: 1,500 ordered-set operations and 1,500 range caps with queries
+All Python comparisons passed.
+
+checks/native.cpp (C++17, MSVC 19.40.33811, /O2) [exit 0]
+Passed 9408 threshold queries, 585 rectangles and 63939 medians (12 batches solved by bands).
+
+python -B checks/lines.py [exit 0]
+level_ancestor_ladder -> level_ancestor: 41 -> 28 lines
+red_black_tree -> regroup_tree: 101 -> 53 lines
+segment_tree_beats -> beats: 55 -> 43 lines
+strassen -> strassen: 43 -> 25 lines
+
+python -B methods/spectra.py [exit 0]
+Irreducible polynomials 220 Jacobi matrices 72 enclosed eigenvalues with multiplicity 1596 parameter checks 12
+p 3 binary diagonals 8 all irreducibles represented 2
+p 5 binary diagonals 32 all irreducibles represented 6
+p 7 binary diagonals 128 all irreducibles represented 18
+p 11 binary diagonals 2048 all irreducibles represented 186
+p 13 binary diagonals 8192 all irreducibles represented 630
+nonvanishing residue d 2 w 402653184
+nonvanishing residue d 2 w 402653185
+nonvanishing residue d 4 w 671088640
+nonvanishing residue d 4 w 671088641
+nonvanishing residue d 6 w 939524096
+nonvanishing residue d 6 w 939524097
+
+python -B methods/all_degrees.py [exit 0]
+CRT matrices 156 eigenvalue enclosures 3882 all six trace classes
+composite dimensions, repeated labels and simple zeros verified
+
+lean methods/Bicliques.lean [exit 0]
+'KingsRow.cover_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KingsRow.fooling_set' depends on axioms: [propext, Quot.sound]
+'KingsRow.rectangle_partition' depends on axioms: [propext, Quot.sound]
+'KingsRow.tags_nodup' depends on axioms: [propext, Quot.sound]
+'KingsRow.count_initial' does not depend on any axioms
+'KingsRow.count_recurrence' depends on axioms: [propext, Quot.sound]
+'KingsRow.decompose' depends on axioms: [propext, Quot.sound]
+
+lean methods/Defects.lean [exit 0]
+'Kings.Defects.norm_exponent' depends on axioms: [propext, Quot.sound]
+'Kings.Defects.log_lower' depends on axioms: [propext, Quot.sound]
+'Kings.Defects.width' depends on axioms: [propext, Quot.sound]
+'Kings.Defects.tail_fraction' depends on axioms: [propext, Quot.sound]
