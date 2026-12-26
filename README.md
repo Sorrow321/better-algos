@@ -2,7 +2,7 @@
 
 We selected 18 results from [724 catalogue algorithms](https://github.com/Sorrow321/algos/tree/5de088be0a3282f95ed35ed513f59da947daa095). The table ranks them by our assessment of novelty, starting with new constructions, then input-specific improvements and shorter implementations. Scientific priority remains unverified.
 
-[Before and after](#before-and-after) · [Measured runtimes](#measured-runtimes) · [Verification](evidence/README.md) · [Run locally](#run-locally)
+[Before and after](#before-and-after) · [Shortest paths](#shortest-paths-under-investigation) · [Measured runtimes](#measured-runtimes) · [Verification](evidence/README.md) · [Run locally](#run-locally)
 
 ## Before and after
 
@@ -28,6 +28,17 @@ Each problem links to the reasoning. **Before** and **After** link to the code b
 | 16 | [Ordered set](notes/structure.md#regrouping-an-ordered-set) | [Red-black tree](baselines/red_black_tree.py)<br>101 lines | [Regrouped 2–3 tree](methods/regroup_tree.py)<br>53 lines | **48 lines saved.** One rule for insertion and deletion. Membership and updates remain worst-case $O(\log n)$. |
 | 17 | [Segment Tree Beats](notes/extensions.md#segment-tree-beats) | [Two traversals](baselines/segment_tree_beats.py)<br>55 lines | [Shared traversal](methods/beats.py)<br>43 lines | **12 lines saved.** Range caps stay amortized $O(\log n)$ and queries stay $O(\log n)$. |
 | 18 | [Strassen multiplication](notes/extensions.md#strassen) | [Block formulas](baselines/strassen.py)<br>43 lines | [Signed table](methods/strassen.py)<br>25 lines | **18 lines saved.** Same seven recursive products and $O(n^{\log_2 7})$ arithmetic cost. |
+
+## Shortest paths under investigation
+
+For directed graphs with nonnegative real weights take $L=\log_2(n+2)$ and $m=\Theta(nL^{1/4})$. These are proposed time bounds in the comparison-addition model with integer indexing. We list them separately from the 18 highlights because the analysis depends on a recent preprint and has not been independently verified in full.
+
+| Problem | Before | After | What changed |
+| --- | --- | --- | --- |
+| [All distances from one source](experiments/sssp_research/README.md) | [Duan et al.](https://doi.org/10.4230/LIPIcs.ICALP.2026.81) $O(nL^{3/4})$ | [Colored search](experiments/sssp_research/colored/solver.py) $O(nL^{7/10}(\log L)^{1/5})$ | [Compare competing paths in groups](experiments/sssp_research/colored/refinement.md) and keep one heap entry per destination. |
+| [Same task with few local conflicts](experiments/sssp_research/guarded/README.md) | [Colored search](experiments/sssp_research/colored/solver.py) $O(nL^{7/10}(\log L)^{1/5})$ | [Guarded search](experiments/sssp_research/guarded/solver.py) $O(nL^{5/8})$ | Requires a bound on disjoint conflicts. It holds with high probability for [random links between prescribed small blocks](experiments/sssp_research/guarded/blocks.md), even with adversarial orientations and weights. |
+
+[Run the checks](experiments/sssp_research/README.md#reproduce) · [Reference Dijkstra](baselines/dijkstra.py) · [Limits of the approach](experiments/sssp_research/README.md#what-obstructs-a-general-improvement)
 
 ## Measured runtimes
 

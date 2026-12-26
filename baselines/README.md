@@ -22,3 +22,4 @@ These snapshots come from [Sorrow321/algos](https://github.com/Sorrow321/algos/t
 | [level_ancestor_ladder.py](level_ancestor_ladder.py) | [tree_algorithms/level_ancestor_ladder.py](https://github.com/Sorrow321/algos/blob/5de088be0a3282f95ed35ed513f59da947daa095/tree_algorithms/level_ancestor_ladder.py) |
 | [k_shortest_walks.py](k_shortest_walks.py) | [graph_shortest_paths/k_shortest_walks.py](https://github.com/Sorrow321/algos/blob/5de088be0a3282f95ed35ed513f59da947daa095/graph_shortest_paths/k_shortest_walks.py) |
 | [edit_distance.py](edit_distance.py) | [dp_strings/edit_distance.py](https://github.com/Sorrow321/algos/blob/5de088be0a3282f95ed35ed513f59da947daa095/dp_strings/edit_distance.py) |
+| [dijkstra.py](dijkstra.py) | [graph_shortest_paths/dijkstra.py](https://github.com/Sorrow321/algos/blob/5de088be0a3282f95ed35ed513f59da947daa095/graph_shortest_paths/dijkstra.py) |
