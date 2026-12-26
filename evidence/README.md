@@ -33,6 +33,8 @@ c++ -std=c++17 -O2 checks/native.cpp -o native
 ./native
 ```
 
+The [threshold comparison](../checks/thresholds.cpp) uses the same queries for DSU on tree and the packed algorithm. Compile it separately with C++17, for example with `c++ -std=c++17 -O2 checks/thresholds.cpp -o compare`. Run the executable to check both implementations against direct counts on 1,600 small trees and print timings for 16 larger workloads as CSV. The [archived measurements](thresholds.csv) used the same comparison driver, originally `experiments/final_pass/thresholds/compare.cpp`.
+
 To run the [subtree program](../methods/cf375d.cpp) on problem input, compile that file separately. Its vertices are numbered from one and its root is vertex one. The [Python interface](../methods/frequencies.py) uses zero-based vertices.
 
 ## Reading the measurements
