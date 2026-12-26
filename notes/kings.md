@@ -10,7 +10,7 @@ The research question is whether exact counting takes polynomial time in the **n
 
 Write $w=\min(n,m)$ and $h=\max(n,m)$. The [row-mask baseline](../baselines/row_mask_dp.py) keeps a count for each legal final row. There are $F_{w+2}$ such rows, since a legal word of length at least two ends in either 0 or 01. [Counting Kings](https://www.math.clemson.edu/~kevja/PAPERS/Kings1-2005REU.pdf) describes a row transfer for the sum over all cardinalities. Here an occupied cell contributes a factor $z$, so the coefficient of $z^k$ recovers the requested count.
 
-The next row only needs the sums of counts compatible with each possible choice. Let $A_s$ be the compatibility matrix of two length-$s$ words, including zero rows and columns for illegal words. Let $B_s$ impose the additional condition that both first bits are zero. Write $r_s=\operatorname{rank}A_s$ and $c_s=\operatorname{rank}[A_s\ B_s]$, with $A_0=B_0=(1)$. Splitting by first bit gives
+The next row only needs the sums of counts compatible with each possible choice. Let $A_s$ be the compatibility matrix of two length-$s$ words, including zero rows and columns for illegal words. Let $B_s$ impose the additional condition that both first bits are zero. Let $r_s$ be the rank of $A_s$ and $c_s$ the rank of the matrix formed by placing $A_s$ and $B_s$ side by side. Set $A_0=B_0=(1)$. Splitting by first bit gives
 
 $$
 A_s=\begin{pmatrix}A_{s-1}&B_{s-1}\\ B_{s-1}&0\end{pmatrix},
@@ -41,7 +41,7 @@ For a fixed pattern with $R$ forced zero gaps and $S$ forced positive gaps, dist
 
 [Brown’s work on maximum arrangements](https://arxiv.org/abs/2111.10331) concerns even square boards at maximum occupancy. Here the two odd dimensions can vary independently.
 
-The [solver](../methods/dense.py) reconstructs the polynomial by finite differences on boards of side $O(d+1)$ in $2^{O(d)}\operatorname{poly}(\log(n+m+2))$ bit time. Short sides need separate treatment. At $d=4,a=1,b=4$, extrapolation gives $-2$ while the empty placement gives $1$.
+The [solver](../methods/dense.py) reconstructs the polynomial by finite differences on boards of side $O(d+1)$ in $2^{O(d)}(\log(n+m+2))^{O(1)}$ bit time. Short sides need separate treatment. At $d=4,a=1,b=4$, extrapolation gives $-2$ while the empty placement gives $1$.
 
 Provenance in the original workspace is `experiments/kings_polynomial/dense/`.
 
